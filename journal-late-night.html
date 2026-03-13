@@ -1,0 +1,260 @@
+<!DOCTYPE html> 
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Late Night Ideas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BODY ===== */
+
+body{
+margin:0;
+font-family:'Playfair Display',serif;
+color:#f5f5f5;
+
+/* black background */
+
+background:#512104;
+
+overflow-x:hidden;
+}
+
+/* grain texture */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+opacity:.18;
+pointer-events:none;
+z-index:999;
+}
+
+/* ===== BACK BUTTON ===== */
+
+.back-btn{
+position:fixed;
+top:30px;
+left:40px;
+text-decoration:none;
+font-size:18px;
+color:#f5f5f5;
+font-family:'Inter',sans-serif;
+transition:.3s;
+}
+
+.back-btn:hover{
+opacity:.6;
+transform:translateX(-6px);
+}
+
+/* ===== TITLE ===== */
+
+.late-title{
+text-align:center;
+font-size:50px;
+margin-top:90px;
+margin-bottom:10px;
+letter-spacing:.5px;
+color:#f5f5f5;
+}
+
+/* subtitle */
+
+.subtitle{
+text-align:center;
+font-family:'Inter';
+font-size:14px;
+color:#aaa;
+margin-bottom:70px;
+}
+
+/* ===== BACKGROUND NOTES ===== */
+
+.optimism-wall{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+}
+
+.note{
+position:absolute;
+font-family:'Patrick Hand',cursive;
+font-size:24px;
+color:rgba(255,255,255,0.05);
+}
+
+.n1{top:120px;left:80px;transform:rotate(-10deg);}
+.n2{top:260px;left:850px;transform:rotate(8deg);}
+.n3{top:540px;left:140px;transform:rotate(-5deg);}
+.n4{top:200px;left:600px;transform:rotate(6deg);}
+.n5{top:720px;left:700px;transform:rotate(-7deg);}
+.n6{top:460px;left:420px;transform:rotate(4deg);}
+
+/* ===== POLAROID WALL ===== */
+
+.polaroid-wall{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:40px;
+
+max-width:1100px;
+margin:auto;
+padding-bottom:120px;
+}
+
+/* ===== POLAROID ===== */
+
+.polaroid{
+background:white;
+padding:14px 14px 28px;
+width:230px;
+
+border-radius:6px;
+
+box-shadow:0 12px 30px rgba(0,0,0,0.35);
+
+transition:.25s;
+cursor:grab;
+}
+
+.polaroid:hover{
+transform:translateY(-6px);
+box-shadow:0 18px 40px rgba(0,0,0,0.45);
+}
+
+/* ===== PHOTO ===== */
+
+.photo{
+width:100%;
+height:210px;
+overflow:hidden;
+border-radius:4px;
+background:#ddd;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* ===== CAPTION ===== */
+
+.polaroid p{
+font-family:'Inter';
+font-size:13px;
+text-align:center;
+margin-top:12px;
+color:#333;
+}
+
+/* small doodles */
+
+.polaroid::after{
+content:"✦";
+position:absolute;
+top:10px;
+right:12px;
+font-size:12px;
+color:#bbb;
+}
+
+.polaroid::before{
+content:"•";
+position:absolute;
+bottom:10px;
+left:14px;
+font-size:14px;
+color:#bbb;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:800px){
+.polaroid{width:45%;}
+}
+
+@media(max-width:500px){
+.polaroid{width:90%;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">← back</a>
+
+<h1 class="late-title">My other half</h1>
+<p class="subtitle">a collection of memories that makes my life meaningful</p>
+
+
+<!-- POLAROIDS -->
+
+<div class="polaroid-wall">
+
+<div class="polaroid">
+<div class="photo">
+<img src="images/Messenger_creation_EAA982A7-4EC6-4F8C-95C8-A059E575A68B.jpeg">
+</div>
+<p>My valedictorian</p>
+</div>
+
+<div class="polaroid">
+<div class="photo">
+<img src="images/1000039799.jpg">
+</div>
+<p>National Museum</p>
+</div>
+
+<div class="polaroid">
+<div class="photo">
+<img src="images/received_894587146472941.jpeg">
+</div>
+<p>Sponty</p>
+</div>
+
+<div class="polaroid">
+<div class="photo">
+<img src="images/received_2669261203465898.jpeg">
+</div>
+<p>Robotics</p>
+</div>
+
+<div class="polaroid">
+<div class="photo">
+<img src="images/received_1332385504763724.jpeg">
+</div>
+<p>Pecnec</p>
+</div>
+
+<div class="polaroid">
+<div class="photo">
+<img src="images/received_494721179933580.jpeg">
+</div>
+<p>Yolo</p>
+</div>
+
+</div>
+
+
+</body>
+</html>

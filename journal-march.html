@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>March Writings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+
+body{
+margin:0;
+background:#fafafa;
+font-family:'Playfair Display',serif;
+color:#111;
+line-height:1.8;
+overflow-x:hidden;
+}
+
+/* ===== BACK BUTTON ===== */
+
+.back-btn{
+position:fixed;
+top:30px;
+left:30px;
+font-size:22px;
+text-decoration:none;
+color:#111;
+transition:.3s;
+font-family:'Inter',sans-serif;
+}
+
+.back-btn:hover{
+transform:translateX(-6px);
+opacity:.6;
+}
+
+/* ===== HERO ===== */
+
+.march-hero{
+text-align:center;
+padding:120px 20px 80px;
+}
+
+.march-title{
+font-size:56px;
+margin-bottom:10px;
+}
+
+.march-subtitle{
+font-family:'Inter',sans-serif;
+color:#666;
+}
+
+/* ===== CONTENT ===== */
+
+.march-content{
+max-width:750px;
+margin:auto;
+padding:20px;
+}
+
+/* ===== FEATURED POEM ===== */
+
+.featured-writing{
+font-size:1.6rem;
+margin-bottom:90px;
+}
+
+/* ===== OTHER POEMS ===== */
+
+.other-writings{
+display:flex;
+flex-direction:column;
+gap:60px;
+}
+
+.poem{
+white-space:pre-line;
+font-size:1.3rem;
+}
+
+/* ===== SCROLL ANIMATION ===== */
+
+.reveal{
+opacity:0;
+transform:translateY(30px);
+transition:all 1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* ===== BACKGROUND DOODLES ===== */
+
+.doodle-bg{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1;
+pointer-events:none;
+}
+
+.doodle{
+position:absolute;
+width:200px;
+height:200px;
+opacity:.07;
+background-size:contain;
+background-repeat:no-repeat;
+}
+
+.doodle1{
+top:10%;
+left:5%;
+background-image:url("https://i.imgur.com/klYmBD1.jpeg");
+}
+
+.doodle2{
+top:50%;
+left:75%;
+background-image:url("https://i.imgur.com/Cpyvn8l.jpeg");
+}
+
+.doodle3{
+top:80%;
+left:30%;
+background-image:url("https://i.imgur.com/tsN2DPt.jpeg");
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+text-align:center;
+padding:80px 20px;
+font-family:'Inter',sans-serif;
+color:#777;
+font-size:.9rem;
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <div class="reading-bar"></div>
+
+    <div class="journal-bg">
+  <div class="floating-shape s1"></div>
+  <div class="floating-shape s2"></div>
+  <div class="floating-shape s3"></div>
+</div>
+
+<!-- BACKGROUND -->
+<div class="doodle-bg">
+
+<div class="doodle doodle1"></div>
+<div class="doodle doodle2"></div>
+<div class="doodle doodle3"></div>
+
+</div>
+
+<!-- BACK BUTTON -->
+
+<a href="index.html" class="back-btn">← Back</a>
+
+<!-- HERO -->
+
+<header class="march-hero">
+
+<h1 class="march-title">March Writings</h1>
+<p class="march-subtitle">poems & quiet thoughts</p>
+
+</header>
+
+<!-- CONTENT -->
+
+<main class="march-content">
+
+<!-- FEATURED POEM -->
+
+<section class="featured-writing reveal">
+
+<p id="type-poem" class="poem">
+
+<p id="type-poem" class="poem">
+<span> I love being optimistic.</span>
+
+<span>Like why wouldn’t things work out for me?</span>
+
+<span>I’ve survived every version of myself that</span>
+
+<span>I’ve rebuilt from silence,</span>
+<span>from disappointment,</span>
+<span>from being underestimated.</span>
+
+<span>So yes, I expect good things.</span>
+
+<span>Not because I’m delusional,</span>
+<span>but because I refuse to believe the universe only hands out miracles to other people.</span>
+<span>My story isn’t unlucky.</span>
+
+<span>It’s unfolding.</span>
+</p>
+</p>
+
+</section>
+
+<!-- OTHER POEMS -->
+
+<section class="other-writings">
+
+<div class="reveal">
+
+<p class="poem">
+
+Another little thought  
+slowly forming in quiet hours.
+
+</p>
+
+</div>
+
+<div class="reveal">
+
+<p class="poem">
+
+Steps forward, steps back  
+but the story continues.
+
+</p>
+
+</div>
+
+<div class="reveal">
+
+<p class="poem">
+
+Capturing fleeting ideas  
+before they vanish into nothing.
+
+</p>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+
+
+<script>
+
+/* ===== SCROLL REVEAL ===== */
+
+const reveals = document.querySelectorAll(".reveal")
+
+window.addEventListener("scroll",()=>{
+
+reveals.forEach(el=>{
+
+const windowHeight = window.innerHeight
+const elementTop = el.getBoundingClientRect().top
+
+if(elementTop < windowHeight - 100){
+el.classList.add("active")
+}
+
+})
+
+})
+
+/* ===== TYPEWRITER FOR FEATURED POEM ===== */
+
+const poem = document.getElementById("type-poem")
+const text = poem.innerText
+
+poem.innerText = ""
+
+let i = 0
+
+function typeWriter(){
+
+if(i < text.length){
+
+poem.innerText += text.charAt(i)
+
+i++
+
+setTimeout(typeWriter,40)
+
+}
+
+}
+
+typeWriter()
+
+</script>
+
+<!-- FOOTER -->
+<footer style="background:#5C4033; color:#fff; text-align:center; padding:60px 20px; font-family:'Inter', sans-serif; line-height:1.6;">
+  <p style="margin:0; font-size:1rem;">unfinished thoughts — 2026</p>
+  <p style="margin:5px 0 0 0; font-size:.9rem;">documenting life one entry at a time</p>
+</footer>
+</body>
+</html>

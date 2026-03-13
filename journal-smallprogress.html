@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Movies that altered my brain</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BASE ===== */
+body{
+  margin:0;
+  background:#bfa177; /* brown background */
+  font-family:'Playfair Display',serif;
+  color:#222;
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn{
+  position:fixed;
+  top:30px;
+  left:30px;
+  font-size:22px;
+  text-decoration:none;
+  color:#111;
+  font-family:'Inter',sans-serif;
+  transition:.3s;
+}
+.back-btn:hover{
+  transform:translateX(-6px);
+  opacity:.6;
+}
+
+/* ===== HEADER ===== */
+header{
+  text-align:center;
+  padding:110px 20px 60px;
+}
+h1{
+  font-size:56px;
+  margin-bottom:10px;
+}
+.subtitle{
+  font-family:'Inter',sans-serif;
+  color:#666;
+}
+
+/* ===== MOVIE GRID ===== */
+.movie-wall{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:70px;
+  padding:60px;
+}
+
+/* ===== MOVIE FRAME ===== */
+.movie{
+  background:white;
+  padding:14px 14px 40px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.12);
+  border-radius:4px;
+  position:relative;
+  transition:.4s;
+}
+.movie:hover{
+  transform:translateY(-10px) rotate(-1deg);
+}
+.movie::before{
+  content:"";
+  position:absolute;
+  top:-8px;
+  left:10px;
+  right:10px;
+  height:8px;
+  background: radial-gradient(circle,#000 2px,transparent 3px);
+  background-size:18px 8px;
+  opacity:.25;
+}
+
+/* ===== POSTER ===== */
+.poster{
+  width:100%;
+  height:360px;
+  background:#ddd;
+  overflow:hidden;
+  border-radius:2px;
+}
+.poster img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* ===== TITLE ===== */
+.movie-title{
+  font-size:20px;
+  margin-top:16px;
+}
+
+/* ===== QUOTE ===== */
+.quote{
+  font-family:'Patrick Hand',cursive;
+  font-size:18px;
+  margin-top:8px;
+  color:#444;
+}
+
+/* ===== META ===== */
+.meta{
+  margin-top:10px;
+  font-family:'Inter',sans-serif;
+  font-size:13px;
+  color:#888;
+}
+
+.movie::after{
+  content:"★";
+  position:absolute;
+  bottom:10px;
+  right:14px;
+  font-size:16px;
+  opacity:.3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">← back</a>
+
+<header>
+<h1>Movies that altered my brain</h1>
+<p class="subtitle">movies that stayed with me</p>
+</header>
+
+<section class="movie-wall">
+
+<!-- MOVIE 1 -->
+<div class="movie">
+  <div class="poster"><img src="images/dead-poets-society.jpg"></div>
+  <h2 class="movie-title">Dead Poets Society</h2>
+  <p class="quote">“Carpe Diem. Seize the day.”</p>
+  <div class="meta">★★★★★ · watched 2026</div>
+</div>
+
+<!-- MOVIE 2 -->
+<div class="movie">
+  <div class="poster"><img src="images/before-sunrise.jpg"></div>
+  <h2 class="movie-title">Before Sunrise</h2>
+  <p class="quote">“Isn't everything we do in life a way to be loved?”</p>
+  <div class="meta">★★★★☆ · late night watch</div>
+</div>
+
+<!-- MOVIE 3 -->
+<div class="movie">
+  <div class="poster"><img src="images/perks-wallflower.jpg"></div>
+  <h2 class="movie-title">The Perks of Being a Wallflower</h2>
+  <p class="quote">“We accept the love we think we deserve.”</p>
+  <div class="meta">★★★★★ · iconic</div>
+</div>
+
+<!-- MOVIE 4 -->
+<div class="movie">
+  <div class="poster"><img src="images/la-la-land.jpg"></div>
+  <h2 class="movie-title">La La Land</h2>
+  <p class="quote">“Here's to the ones who dream.”</p>
+  <div class="meta">★★★★☆ · comfort film</div>
+</div>
+
+<!-- MOVIE 5 -->
+<div class="movie">
+  <div class="poster"><img src="images/interstellar.jpg"></div>
+  <h2 class="movie-title">Interstellar</h2>
+  <p class="quote">“Love is the one thing we can perceive across dimensions.”</p>
+  <div class="meta">★★★★★ · masterpiece</div>
+</div>
+
+<!-- MOVIE 6 -->
+<div class="movie">
+  <div class="poster"><img src="images/50 first dates.jpg"></div>
+  <h2 class="movie-title">50 First Dates</h2>
+  <p class="quote">“I will keep choosing you every day.”</p>
+  <div class="meta">★★★★☆ · romantic comedy</div>
+</div>
+
+<!-- MOVIE 7 -->
+<div class="movie">
+  <div class="poster"><img src="images/good-will-hunting.jpg"></div>
+  <h2 class="movie-title">Good Will Hunting</h2>
+  <p class="quote">“It's not your fault.”</p>
+  <div class="meta">★★★★★ · emotional</div>
+</div>
+
+<!-- MOVIE 8 -->
+<div class="movie">
+  <div class="poster"><img src="images/truman-show.jpg"></div>
+  <h2 class="movie-title">The Truman Show</h2>
+  <p class="quote">“In case I don't see ya, good afternoon, good evening and good night.”</p>
+  <div class="meta">★★★★★ · classic</div>
+</div>
+
+<!-- MOVIE 9 -->
+<div class="movie">
+  <div class="poster"><img src="images/10-hate-you.jpg"></div>
+  <h2 class="movie-title">10 Things I Hate About You</h2>
+  <p class="quote">“I hate the way I don’t hate you… not even close.”</p>
+  <div class="meta">★★★★☆ · teen classic</div>
+</div>
+
+</section>
+
+<footer style="background:#5C4033; color:#fff; text-align:center; padding:60px 20px; font-family:'Inter', sans-serif; line-height:1.6;">
+  <p style="margin:0; font-size:1rem;">unfinished thoughts — 2026</p>
+  <p style="margin:5px 0 0 0; font-size:.9rem;">documenting life one entry at a time</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Featured Journal Entry</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  background: #121212; /* dark minimalist background */
+  font-family: 'Inter', sans-serif;
+  color: #e0e0e0;
+  line-height: 1.9;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* subtle grainy texture */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 4px 4px;
+  pointer-events: none;
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn {
+  position: fixed;
+  top: 30px;
+  left: 30px;
+  font-size: 20px;
+  text-decoration: none;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  transition: .3s;
+  z-index: 10;
+}
+
+.back-btn:hover {
+  opacity: .6;
+  transform: translateX(-6px);
+}
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  padding: 100px 20px 40px;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeInUp 1s forwards;
+}
+
+header h1 {
+  font-size: 42px;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+  color: #fffcf2;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #b0b0b0;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* ===== ARTICLE ===== */
+.article-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 0 20px 40px 20px;
+  font-size: 20px;
+  font-family: 'Inter', sans-serif;
+  color: #e0e0e0;
+}
+
+.article-container h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards 0.5s;
+}
+
+.article-container p {
+  margin-bottom: 24px; /* increased spacing */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 1s forwards;
+  animation-delay: 0.6s;
+}
+
+/* fade-in-up animation */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Inter', sans-serif;
+  color: #aaa;
+  font-size: .9rem;
+  border-top: 1px solid #333;
+  margin-top: auto;
+}
+
+/* minimal highlight effect for quotes */
+.article-container p em {
+  font-style: normal;
+  color: #ffb86c;
+}
+</style>
+
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">← back</a>
+
+<header>
+  <h1>Featured Journal Entry</h1>
+  <p class="subtitle">i am seen</p>
+</header>
+
+<main class="article-container">
+  <h2>The Violence & The Softness</h2>
+
+  <p>many of the softest, happiest, most empathetic people i know, have been plagued by a number of traumas throughout their lifetime.</p>
+
+  <p>they are no stranger to slammed doors and broken glass<br>
+  yet they remain the best shoulder to cry on<br>
+  they are familiar with empty promises and knives to their backs<br>
+  yet they are the most loyal people you will meet<br>
+  they have been stripped of their autonomy before<br>
+  yet they hold everyone else with respect and reverence<br>
+  they were handed a mangled, disheveled, deck of cards<br>
+  and somehow<br>
+  they turned it into piles of gold<br>
+  and gave all of the gold away.</p>
+
+  <p>The Ones Who Were Burned in the Fire, Yet walked out with a Glowing Light.<br>
+  You decided that healing yourself would be the greatest act of revenge that there ever has been. You understood that no justice would come from you breaking yourself more and more to continue living in the world that was already broken. You said, to hell with that world I am creating a brand new one. To hell with them. I will build a safe haven for myself. I will nurture and nourish and unconditionally love myself.</p>
+
+  <p>I will walk away from the ashes, and leave it all behind.</p>
+
+  <p>Never to look back again.</p>
+
+  <p>And I will create a new fire. with new kindling, and new light.</p>
+
+  <p>and i will warm myself up, as long as it takes.</p>
+
+  <p>and when i have healed</p>
+
+  <p>people will come by.</p>
+
+  <p>with their matted blankets, and make-shift smores.</p>
+
+  <p>and i will tell them a story</p>
+
+  <p>about how i got warm again.</p>
+
+  <p>about how i made this light.</p>
+
+  <p>From my heart to yours,</p>
+
+  <i><b>-Rhiana Meri</i></b>
+
+
+<footer>
+  <p>unfinished thoughts — 2026</p>
+  <p>documenting life one entry at a time</p>
+</footer>
+
+</body>
+</html>

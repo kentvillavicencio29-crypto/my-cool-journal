@@ -1,0 +1,1189 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#fcf9f9;
+color:#f5f5f5;
+font-family:'Inter',sans-serif;
+line-height:1.6;
+}
+
+h1,h2,h3{
+font-family:'Playfair Display',serif;
+}
+
+section{
+padding:120px 10%;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:4rem;
+max-width:700px;
+}
+
+.hero p{
+margin-top:20px;
+color:#aaa;
+}
+
+.scroll-indicator{
+position:absolute;
+bottom:40px;
+font-size:14px;
+opacity:0.6;
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 2fr;
+gap:60px;
+}
+
+.section-title{
+margin-bottom:60px;
+font-size:2.5rem;
+}
+
+.journal-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+.card{
+background:#141414;
+padding:30px;
+transition:0.3s;
+border-radius:4px;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card span{
+font-size:13px;
+color:#aaa;
+}
+
+.featured{
+background:#111;
+text-align:center;
+}
+
+.featured h1{
+font-size:3rem;
+margin:20px 0;
+}
+
+button{
+padding:12px 28px;
+background:#e9e3d9;
+border:none;
+cursor:pointer;
+}
+
+.visual-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+gap:20px;
+padding:40px;
+max-width:1200px;
+margin:auto;
+}
+
+.visual-box {
+  position: relative; /* so the text is positioned relative to the box */
+  background: #0a0a0a; /* dark background */
+  height: 220px;       /* or any height you want */
+  overflow: hidden;    /* prevent text from overflowing */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visual-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif; /* same as headings */
+  font-size: 1.3rem;
+  color: #f5f5f5; /* off-white for dark background */
+  text-align: center;
+  pointer-events: none; /* text won’t interfere with hover */
+  opacity: 0.9;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.visual-box:hover .visual-text {
+  transform: translate(-50%, -50%) scale(1.05);
+  opacity: 1;
+}
+
+.visual-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+.visual-box:hover{
+transform:scale(1.05);
+}
+
+footer{
+text-align:center;
+padding:60px 20px;
+font-size:14px;
+color:#aaa;
+}
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+.delay{
+transition-delay:0.4s;
+}
+/* cinematic animated background */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 20%, #1a1a1a, transparent),
+radial-gradient(circle at 80% 70%, #222, transparent);
+animation:bgMove 18s infinite alternate;
+z-index:-2;
+}
+
+@keyframes bgMove{
+0%{transform:translateY(0)}
+100%{transform:translateY(-60px)}
+}
+.noise{
+position:fixed;
+width:100%;
+height:100%;
+background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+opacity:0.12;
+pointer-events:none;
+z-index:5;
+}
+.card{
+background:#141414;
+padding:30px;
+border:1px solid #1f1f1f;
+transition:all .4s ease;
+border-radius:4px;
+}
+
+.card:hover{
+transform:translateY(-12px) scale(1.02);
+border-color:#444;
+box-shadow:0 20px 60px rgba(255,255,255,0.05);
+}
+.reveal{
+opacity:0;
+transform:translateY(60px);
+filter:blur(8px);
+transition:all 1.2s ease;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+filter:blur(0);
+}
+.cursor{
+width:18px;
+height:18px;
+border:1px solid #aaa;
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+mix-blend-mode:difference;
+transition:transform .15s;
+z-index:10;
+}
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: linear-gradient(120deg, #0b0b0b, #1a1a1a, #222222, #0b0b0b);
+  background-size: 400% 400%;
+  animation: gradientMove 20s ease infinite;
+  z-index:-2;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+/* ===== DOODLE BACKGROUND ===== */
+
+.doodle-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* base doodle shape */
+.doodle {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  opacity: 0.15;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* each doodle image */
+.doodle1 {
+  background-image: url(https://i.imgur.com/klYmBD1.jpeg); /* sketch shape */
+  top: 10%;
+  left: 5%;
+  animation: doodleMove1 30s linear infinite;
+}
+
+.doodle2 {
+  background-image: url(https://i.imgur.com/Cpyvn8l.jpeg); /* scribble shape */
+  top: 60%;
+  left: 20%;
+  animation: doodleMove2 25s linear infinite;
+}
+
+.doodle3 {
+  background-image: url(https://i.imgur.com/tsN2DPt.jpeg); /* swirl scribble */
+  top: 30%;
+  left: 75%;
+  animation: doodleMove3 35s linear infinite;
+}
+
+.doodle4 {
+  background-image: url(https://i.imgur.com/mIvphai.jpeg); /* loopy sketch */
+  top: 70%;
+  left: 85%;
+  animation: doodleMove4 28s linear infinite;
+}
+
+/* doodle animations */
+@keyframes doodleMove1 {
+  0% {transform: translate(0,0) rotate(0deg);}
+  50% {transform: translate(20px,-30px) rotate(15deg);}
+  100% {transform: translate(0,0) rotate(0deg);}
+}
+
+@keyframes doodleMove2 {
+  0% {transform: translate(0,0) rotate(5deg);}
+  50% {transform: translate(-30px,20px) rotate(-10deg);}
+  100% {transform: translate(0,0) rotate(5deg);}
+}
+
+@keyframes doodleMove3 {
+  0% {transform: translate(0,0) rotate(-3deg);}
+  50% {transform: translate(25px,-25px) rotate(7deg);}
+  100% {transform: translate(0,0) rotate(-3deg);}
+}
+
+@keyframes doodleMove4 {
+  0% {transform: translate(0,0) rotate(10deg);}
+  50% {transform: translate(-20px,30px) rotate(-5deg);}
+  100% {transform: translate(0,0) rotate(10deg);}
+}
+/* doodle base */
+.doodle {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  opacity: 0.15;
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: block;
+  cursor: pointer; /* show it’s interactive */
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.doodle:hover {
+  transform: scale(1.1) rotate(3deg);
+  opacity: 0.25;
+}
+.doodle::after {
+  content: attr(data-action);
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.doodle:hover::after {
+  opacity: 1;
+}
+/* Read More minimalist arrow */
+.read-more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: #f5f5f5; /* off-white */
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+.read-more::after {
+  content: "→"; /* minimalist arrow */
+  margin-left: 6px;
+  transition: transform 0.3s, margin-left 0.3s;
+}
+
+.read-more:hover::after {
+  transform: translateX(4px);
+  margin-left: 10px; /* subtle movement */
+}
+
+.read-more:hover {
+  color: #e9e3d9; /* slight color change on hover */
+}
+/* Featured section Read More minimalist arrow */
+.featured-read {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: #f5f5f5;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.2rem;
+  border-bottom: 1px solid #f5f5f5; /* subtle underline */
+  padding-bottom: 2px;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.featured-read::after {
+  content: "→"; /* minimalist arrow */
+  margin-left: 8px;
+  transition: transform 0.3s, margin-left 0.3s;
+}
+
+.featured-read:hover::after {
+  transform: translateX(6px);
+  margin-left: 12px;
+}
+
+.featured-read:hover {
+  color: #e9e3d9; /* subtle highlight */
+  border-color: #e9e3d9;
+}
+/* Initial hidden state */
+.reveal-read {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* When visible on scroll */
+.reveal-read.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.typewriter {
+  display: inline-block;
+  overflow: hidden;         /* hide the extra text */
+  border-right: 2px solid #f5f5f5; /* blinking cursor */
+  white-space: nowrap;
+  animation: typing 4s steps(80, end), blink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+.typewriter {
+  width: 0;  /* start hidden */
+}
+
+.typewriter.visible {
+  animation: typing 4s steps(80, end), blink 0.7s step-end infinite;
+}
+/* Reveal for heading */
+.about h2.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.about h2.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Typewriter effect */
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid #f5f5f5; /* blinking cursor */
+  white-space: nowrap;
+  width: 0; /* start hidden */
+}
+
+.typewriter.visible {
+  animation: typing 4s steps(80, end), blink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Interactive floating doodle */
+.about-doodle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 60px;
+  height: 60px;
+  background-image: url(___); /* replace with your doodle if you want */
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.about-doodle:hover {
+  transform: rotate(15deg) scale(1.1);
+}
+/* Paragraph styling */
+.interactive-paragraph {
+  display: inline-block;
+  transition: transform 0.3s, color 0.3s, opacity 0.5s;
+  opacity: 1;
+}
+
+.interactive-paragraph:hover {
+  color: #e9e3d9;
+  transform: scale(1.02);
+}
+/* Paragraph styling */
+.interactive-paragraph {
+  display: inline-block;
+  font-family: 'Playfair Display', serif; /* elegant, diary/journal vibe */
+  font-size: 1.5rem; /* bigger for empty space */
+  line-height: 1.8; /* better readability */
+  max-width: 600px; /* control width, keeps it balanced */
+  transition: transform 0.3s, color 0.3s, opacity 0.5s;
+  opacity: 1;
+  color: #f5f5f5; /* off-white for dark background */
+  margin-top: 20px;
+}
+
+/* Hover effect for subtle interactivity */
+.interactive-paragraph:hover {
+  color: #e9e3d9;
+  transform: scale(1.03);
+}
+
+/* Optional: center in About section if you want */
+.about-grid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* left align, looks like diary text */
+  gap: 15px;
+  padding: 40px;
+}
+/* Dreamy background overlay */
+.dreamy-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 30%, rgba(233,227,217,0.1), transparent 60%),
+              radial-gradient(circle at 70% 70%, rgba(245,245,245,0.05), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Visual grid for photos */
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Frames / placeholders for images */
+.visual-box {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* square frames */
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.visual-box:hover {
+  transform: scale(1.03) rotate(0.5deg);
+  border-color: rgba(245,245,245,0.3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Notes inside the visual box */
+.visual-box .note {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #f5f5f5;
+  background: rgba(0,0,0,0.3);
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+/* Hero content adjustments */
+.hero-content a.back-button {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #f5f5f5;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.hero-content a.back-button:hover {
+  opacity: 1;
+}
+.light-page{
+background:white;
+color:#111;
+}
+
+/* doodle background */
+
+.doodle-background{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:-1;
+}
+
+.doodle{
+position:absolute;
+width:250px;
+stroke-width:2;
+opacity:0.15;
+transition:transform 0.6s ease;
+}
+
+.d1{top:10%; left:5%;}
+.d2{top:70%; left:15%;}
+.d3{top:30%; right:10%;}
+.d4{bottom:10%; right:20%;}
+
+/* grid */
+
+.visual-grid{
+padding:40px;
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+gap:20px;
+}
+
+.visual-box{
+width:100%;
+padding-top:100%;
+border:1px solid #ddd;
+transition:transform .3s ease;
+}
+
+.visual-box:hover{
+transform:scale(1.03);
+}
+/* ===================== */
+/* MARCH JOURNAL PAGE */
+/* ===================== */
+
+.march-page{
+background:#fafafa;
+color:#111;
+font-family:'Inter', sans-serif;
+overflow-x:hidden;
+}
+
+/* hero */
+
+.march-hero{
+text-align:center;
+padding:140px 20px 80px;
+position:relative;
+}
+
+.march-quote{
+font-family:'Patrick Hand', cursive;
+font-size:72px;
+line-height:1.1;
+max-width:750px;
+margin:auto;
+}
+
+/* back button */
+
+.back-btn{
+position:absolute;
+left:50px;
+top:50px;
+font-size:30px;
+text-decoration:none;
+color:black;
+transition:0.3s;
+}
+
+.back-btn:hover{
+transform:translateX(-6px);
+}
+
+/* PHOTO WALL */
+
+.photo-wall{
+column-count:4;
+column-gap:25px;
+padding:60px;
+}
+
+.photo-wall img{
+width:100%;
+margin-bottom:25px;
+border-radius:6px;
+transition:0.4s;
+transform:rotate(-1deg);
+}
+
+.photo-wall img:nth-child(even){
+transform:rotate(2deg);
+}
+
+.photo-wall img:hover{
+transform:scale(1.06) rotate(0deg);
+box-shadow:0 15px 40px rgba(0,0,0,0.18);
+}
+
+/* responsive */
+
+@media(max-width:1000px){
+
+.photo-wall{
+column-count:2;
+}
+
+.march-quote{
+font-size:50px;
+}
+
+}
+
+/* dreamy background */
+
+.dream-bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+}
+
+/* floating shapes */
+
+.circle{
+position:absolute;
+border:2px solid black;
+opacity:0.06;
+border-radius:50%;
+animation:float 12s infinite ease-in-out;
+}
+
+.c1{
+width:300px;
+height:300px;
+top:10%;
+left:10%;
+}
+
+.c2{
+width:200px;
+height:200px;
+top:60%;
+left:70%;
+animation-delay:2s;
+}
+
+.c3{
+width:250px;
+height:250px;
+top:30%;
+left:80%;
+animation-delay:4s;
+}
+
+.c4{
+width:180px;
+height:180px;
+bottom:10%;
+left:40%;
+animation-delay:6s;
+}
+
+@keyframes float{
+
+0%{transform:translateY(0px)}
+
+50%{transform:translateY(-20px)}
+
+100%{transform:translateY(0px)}
+
+}
+
+/* footer */
+
+.journal-footer{
+text-align:center;
+padding:70px 20px;
+opacity:0.7;
+}
+/* ===== MARCH JOURNAL ===== */
+
+.march-page{
+background:#f8f8f8;
+color:#111;
+font-family:'Inter',sans-serif;
+overflow-x:hidden;
+}
+
+/* hero section */
+
+.march-hero{
+text-align:center;
+padding:140px 20px 80px;
+position:relative;
+}
+
+/* handwritten quote */
+
+.march-quote{
+font-family:'Schoolbell',cursive;
+font-size:70px;
+max-width:750px;
+margin:auto;
+line-height:1.2;
+}
+
+/* back icon */
+
+.back-icon{
+position:absolute;
+left:40px;
+top:40px;
+font-size:28px;
+text-decoration:none;
+color:black;
+transition:0.3s;
+}
+
+.back-icon:hover{
+transform:translateX(-6px);
+}
+
+/* photo wall */
+
+.photo-wall{
+column-count:4;
+column-gap:20px;
+padding:60px;
+}
+
+.photo-wall img{
+width:100%;
+margin-bottom:20px;
+border-radius:6px;
+transition:0.35s;
+}
+
+.photo-wall img:hover{
+transform:scale(1.05);
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* responsive */
+
+@media(max-width:900px){
+.photo-wall{
+column-count:2;
+}
+
+.march-quote{
+font-size:50px;
+}
+}
+
+/* creative background */
+
+.bg-art{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+}
+
+.blob{
+position:absolute;
+border:2px solid black;
+border-radius:50%;
+opacity:0.07;
+animation:float 12s infinite ease-in-out;
+}
+
+.b1{
+width:300px;
+height:300px;
+top:10%;
+left:10%;
+}
+
+.b2{
+width:200px;
+height:200px;
+top:60%;
+left:70%;
+animation-delay:2s;
+}
+
+.b3{
+width:250px;
+height:250px;
+top:30%;
+left:80%;
+animation-delay:4s;
+}
+
+@keyframes float{
+
+0%{transform:translateY(0px)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0px)}
+
+}
+
+/* footer */
+
+footer{
+text-align:center;
+padding:60px 20px;
+opacity:0.8;
+}
+
+.footer-back{
+display:block;
+margin-bottom:10px;
+text-decoration:none;
+color:black;
+}
+/* MAIN CONTAINER */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:0 25px;
+}
+
+
+/* HERO */
+
+.hero{
+min-height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero-content h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+
+/* SECTIONS */
+
+section{
+padding:120px 0;
+}
+
+
+/* ABOUT */
+
+.about-grid{
+max-width:700px;
+margin:auto;
+text-align:center;
+}
+
+
+/* JOURNAL */
+
+.journal-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:40px;
+margin-top:60px;
+}
+
+.card{
+padding:30px;
+background:rgb(7, 7, 7);
+border:1px solid #0e0d0d;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+
+/* FEATURED */
+
+.featured-content{
+max-width:700px;
+margin:auto;
+text-align:center;
+}
+
+
+/* VISUAL */
+
+.visual-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-top:40px;
+}
+
+.visual-box{
+background:#0a0a0a;
+height:220px;
+}
+
+
+/* FOOTER */
+
+footer{
+padding:80px 0;
+text-align:center;
+opacity:0.7;
+}
+/* HERO should be relative so items inside can position properly */
+.hero{
+position:relative;
+min-height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+/* SCROLL INDICATOR CENTER */
+
+.scroll-indicator{
+position:absolute;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+font-size:14px;
+letter-spacing:2px;
+opacity:0.7;
+}
+.visual-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif; /* same as headings */
+  font-size: 1.2rem;
+  color: #f5f5f5; /* off-white for dark background */
+  text-align: center;
+  pointer-events: none;
+  opacity: 0.9;
+  line-height: 1.3;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.visual-box:hover .visual-text {
+  transform: translate(-50%, -50%) scale(1.05);
+  opacity: 1;
+}
+.visual-box:nth-child(2) .visual-text:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  color: #e9e3d9; /* slight color shift */
+}.visual-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #f5f5f5;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0.95;
+  transition: transform 0.3s, opacity 0.3s, text-shadow 0.5s;
+  animation: floatText 6s ease-in-out infinite alternate;
+  text-shadow: 0 0 5px rgba(245,245,245,0.3);
+}
+
+@keyframes floatText {
+  0%   { transform: translate(-50%, -50%) translateY(0px); }
+  50%  { transform: translate(-50%, -50%) translateY(-6px); }
+  100% { transform: translate(-50%, -50%) translateY(0px); }
+}
+.visual-box:hover .visual-text {
+  transform: translate(-50%, -50%) scale(1.08);
+  color: #e9e3d9;
+  text-shadow: 0 0 12px rgba(233,227,217,0.5);
+}
+/* Make text left-aligned and positioned properly */
+.visual-text {
+  position: absolute;
+  top: 50%;
+  left: 10%; /* left padding inside the box */
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #f5f5f5;
+  text-align: left; /* left-aligned */
+  pointer-events: none;
+  opacity: 0.95;
+  overflow: hidden; /* hide overflowing text */
+  white-space: nowrap; /* prevent wrapping for typewriter */
+  border-right: 2px solid #f5f5f5; /* cursor */
+  width: 80%; /* limit width inside box */
+  animation: typing 4s steps(50, end), blink 0.7s step-end infinite;
+}
+
+/* Typing animation */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 80%; } /* matches the width above */
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+/* Text inside the visual box */
+.visual-text {
+  position: absolute;
+  top: 50%;
+  left: 10%;          /* padding from the left */
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #f5f5f5;
+  text-align: left;
+  pointer-events: none;
+
+  /* Typewriter effect */
+  overflow: hidden;       /* hide overflowing text */
+  white-space: pre-wrap;  /* allow line breaks */
+  border-right: 2px solid #f5f5f5; /* cursor */
+  width: 80%;             /* limit width inside box */
+  max-height: 90%;         /* prevent overflow vertically */
+  animation: typing 4s steps(50, end), blink 0.7s step-end infinite;
+}
+
+/* Typing animation */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }  /* full width of container */
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Hover effect */
+.visual-box:hover .visual-text {
+  transform: translateY(-50%) scale(1.02);
+  color: #e9e3d9;
+}
+.visual-text {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: #f5f5f5;
+  text-align: left;
+  pointer-events: none;
+  white-space: pre-wrap;  /* allow line breaks */
+  max-width: 80%;
+  max-height: 90%;
+}
+
